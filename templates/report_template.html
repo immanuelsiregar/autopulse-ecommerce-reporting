@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Weekly E-commerce Performance Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #111; }
+        h2 { margin-top: 40px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        .summary-box {
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .kpi-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .kpi-table th, .kpi-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .kpi-table th {
+            background: #f0f0f0;
+            text-align: left;
+        }
+        img {
+            max-width: 100%;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .small {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Weekly E-commerce Performance Report</h1>
+<p class="small">Generated on: {{ generated_on }}</p>
+
+<div class="summary-box">
+    <h2>Executive Summary</h2>
+    <p>{{ executive_summary }}</p>
+</div>
+
+<h2>KPI Snapshot (Latest Week)</h2>
+<table class="kpi-table">
+    <tr><th>Week Start</th><td>{{ latest_week.week_start }}</td></tr>
+    <tr><th>Total Revenue</th><td>{{ latest_week.total_revenue }}</td></tr>
+    <tr><th>Total Orders</th><td>{{ latest_week.total_orders }}</td></tr>
+    <tr><th>Unique Customers</th><td>{{ latest_week.unique_customers }}</td></tr>
+    <tr><th>Average Order Value (AOV)</th><td>{{ latest_week.aov }}</td></tr>
+    <tr><th>Revenue WoW Growth %</th><td>{{ latest_week.revenue_wow_growth_pct }}</td></tr>
+</table>
+
+<h2>Revenue Trend</h2>
+<img src="{{ charts.weekly_revenue }}" alt="Weekly Revenue Chart">
+
+<h2>Orders Trend</h2>
+<img src="{{ charts.weekly_orders }}" alt="Weekly Orders Chart">
+
+<h2>Revenue by Category</h2>
+<img src="{{ charts.category_revenue }}" alt="Category Revenue Chart">
+
+<h2>Customer Mix</h2>
+<img src="{{ charts.customer_mix }}" alt="Customer Mix Chart">
+
+<h2>Top Products (All-Time)</h2>
+<table class="kpi-table">
+    <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Total Units</th>
+        <th>Total Revenue</th>
+    </tr>
+    {% for row in top_products %}
+    <tr>
+        <td>{{ row.product_name }}</td>
+        <td>{{ row.category }}</td>
+        <td>{{ row.total_units }}</td>
+        <td>{{ row.total_revenue }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Data Quality Issues</h2>
+{% if data_quality|length > 0 %}
+<table class="kpi-table">
+    <tr>
+        <th>Table</th>
+        <th>Issue Type</th>
+        <th>Count</th>
+        <th>Notes</th>
+    </tr>
+    {% for row in data_quality %}
+    <tr>
+        <td>{{ row.table_name }}</td>
+        <td>{{ row.issue_type }}</td>
+        <td>{{ row.issue_count }}</td>
+        <td>{{ row.notes }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No data quality issues detected.</p>
+{% endif %}
+
+</body>
+</html>
